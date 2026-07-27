@@ -1,0 +1,22 @@
+{
+  "type": "module",
+  "name": "my-astro-forms-app",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "format": "prettier --write **/* --ignore-unknown",
+    "generate-types": "wrangler types"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^14.1.4",
+    "astro": "^7.1.3",
+    "prettier": "^3.9.6",
+    "prettier-plugin-astro": "^0.14.1",
+    "resend": "^6.18.0",
+    "wrangler": "^4.114.0"
+  }
+}

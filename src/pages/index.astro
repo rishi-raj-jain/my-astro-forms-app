@@ -1,0 +1,60 @@
+---
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY
+---
+
+<html>
+  <head></head>
+  <body>
+    <span>{siteKey}</span>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <form id="contact">
+      <h2>Contact</h2>
+      <label>Name <input name="name" required /></label>
+      <label>Email <input name="email" type="email" required /></label>
+      <label>Message <textarea name="message" rows="4" required></textarea></label>
+      <div class="cf-turnstile" data-sitekey={siteKey}></div>
+      <button type="submit">Send message</button>
+      <p class="status" role="status"></p>
+    </form>
+    <form id="waitlist">
+      <h2>Join the waitlist</h2>
+      <label>Email <input name="email" type="email" required /></label>
+      <button type="submit">Join</button>
+      <p class="status" role="status"></p>
+    </form>
+    <form id="upload">
+      <h2>Upload a file</h2>
+      <label>File (PNG, JPEG, or PDF, max 5 MB) <input name="file" type="file" required /></label>
+      <button type="submit">Upload</button>
+      <p class="status" role="status"></p>
+    </form>
+    <script>
+      import { actions, isInputError } from 'astro:actions'
+      const forms: Record<string, (data: FormData) => Promise<{ data?: { ok: boolean }; error?: any }>> = {
+        contact: actions.contact,
+        waitlist: actions.joinWaitlist,
+        upload: actions.upload,
+      }
+      for (const [id, action] of Object.entries(forms)) {
+        const form = document.getElementById(id) as HTMLFormElement | null
+        if (!form) continue
+        const status = form.querySelector('.status') as HTMLParagraphElement
+        form.addEventListener('submit', async (event) => {
+          event.preventDefault()
+          status.textContent = 'Submitting…'
+          const { data, error } = await action(new FormData(form))
+          if (error) {
+            // Field-level validation errors come back typed from the Zod schema.
+            const message = isInputError(error) ? (Object.values(error.fields).flat()[0] ?? 'Please check the form and try again.') : error.message
+            status.textContent = message
+            return
+          }
+          status.textContent = data?.ok ? 'Done ✅' : 'Submitted.'
+          form.reset()
+          // @ts-expect-error global injected by the Turnstile script
+          window.turnstile?.reset?.()
+        })
+      }
+    </script>
+  </body>
+</html>

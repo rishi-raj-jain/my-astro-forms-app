@@ -1,0 +1,9 @@
+.astro/
+.vscode/
+.wrangler/
+dist/
+node_modules/
+.env*
+.dev.vars
+*.md*
+**/*.md*

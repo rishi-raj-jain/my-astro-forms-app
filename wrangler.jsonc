@@ -1,0 +1,29 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "compatibility_date": "2026-07-27",
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "name": "my-astro-forms-app",
+  "main": "@astrojs/cloudflare/entrypoints/server",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+  },
+  "observability": {
+    "enabled": true,
+  },
+  "d1_databases": [
+    {
+      "binding": "forms",
+      "database_name": "forms",
+      "database_id": "d59da331-145c-4ca4-9642-ff69707860a7",
+      "remote": true,
+    },
+  ],
+  "r2_buckets": [
+    {
+      "bucket_name": "forms-uploads",
+      "binding": "forms_uploads",
+      "remote": true,
+    },
+  ],
+}

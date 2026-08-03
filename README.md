@@ -1,5 +1,7 @@
 # Type-safe forms in Astro with Actions
 
+<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/18c3d84a-02a8-42a2-8963-712f326a3594" />
+
 <p>
   Three production forms &mdash; a contact form, a waitlist, and a file upload &mdash; built on <a href="https://docs.astro.build/en/guides/actions/">Astro Actions</a> with one Zod schema per handler, validated the same way on the client and the server. No API routes, no separate backend, running on Cloudflare Workers.
 </p>
